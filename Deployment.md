@@ -12,7 +12,9 @@ git config receive.denyCurrentBranch false
 touch .git/hooks/post-receive && chmod 775 .git/hooks/post-receive
 ```
 
-Now we need to write the ``post-receive`` hook. This script will be run whenever someone pushes to the repo. This just updates the local copy of the source (the files in ``~/thewhitehat.club``) to the most recent commit in master, and copies those files to ``/var/www/thewhitehat.club``. Later, this script will do something fancier like build.
+Now we need to write the ``post-receive`` hook. This script will be run whenever someone pushes to the repo. This just updates the local copy of the source (the files in ``~/thewhitehat.club``) to the most recent commit in master, and runs the build.
+
+For the moment, our build process just copies the files to ``/var/www``, and compresses those files. Nginx will usually gzip our HTML/CSS files on the fly, but if we generate our own .gz files (with zopfli) then we can save it the work.
 
 ``.git/hooks/post-receive``:
 
@@ -21,6 +23,7 @@ Now we need to write the ``post-receive`` hook. This script will be run whenever
 cd ..
 GIT_DIR=.git git checkout -f
 rsync -a --exclude=.git ./* /var/www/thewhitehat.club/
+find /var/www/thewhitehat.club/ -name "*.css" -o -name "*.html" | xargs zopfli -v --i1000 $1
 ```
 
 # Development repo setup
