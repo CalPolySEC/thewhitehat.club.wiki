@@ -74,4 +74,6 @@ Install: ``sudo git clone https://github.com/letsencrypt/letsencrypt /opt/letsen
 Get a cert:
 
     cd /opt/letsencrypt
-    ./letsencrypt-auto certonly --standalone --email whitehatcalpoly@gmail.com -d thewhitehat.club -d www.thewhitehat.club
+    sudo service nginx stop
+    ./letsencrypt-auto certonly --standalone --email whitehatcalpoly@gmail.com --agree-tos -d thewhitehat.club -d www.thewhitehat.club
+    sudo service nginx start
