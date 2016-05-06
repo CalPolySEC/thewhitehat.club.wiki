@@ -65,7 +65,7 @@ server {
     ssl_certificate /etc/letsencrypt/live/thewhitehat.club/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/thewhitehat.club/privkey.pem;
 
-    add_header Strict-Transport-Security "max-age=31536000; preload" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubdomains; preload" always;
 
     return 301 https://thewhitehat.club$request_uri;
 }
@@ -77,7 +77,7 @@ server {
     ssl_certificate /etc/letsencrypt/live/thewhitehat.club/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/thewhitehat.club/privkey.pem;
 
-    add_header Strict-Transport-Security "max-age=31536000; preload" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubdomains; preload" always;
 
     root /var/www/thewhitehat.club;
 }
