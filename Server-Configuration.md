@@ -107,7 +107,9 @@ SSLanta Claus is coming to town.
 
 It's an sslad: lettuce encrypt
 
-# Set up the git user
+# Repo setup
+
+First we'll set up a git user
 
 ```bash
 sudo useradd -m git
@@ -117,4 +119,28 @@ mkdir -m 700 .ssh
 touch .ssh/authorized_keys && chmod 600 .ssh/authorized_keys  # Public keys should be added to this file
 ```
 
-The repo setup will be documented in [[Deployment|Deployment]].
+Now we can create the repo:
+
+```bash
+mkdir ~/thewhitehat.club
+cd ~/thewhitehat.club
+git init .
+git config receive.denyCurrentBranch false
+touch .git/hooks/post-receive && chmod 775 .git/hooks/post-receive
+```
+
+Now we need to write the ``post-receive`` hook. This script will be run whenever someone pushes to the repo. This just updates the local copy of the source (the files in ``~/thewhitehat.club``) to the most recent commit in master, and runs the build.
+
+For the moment, our build process just copies the files to ``/var/www``, and compresses those files. Nginx will usually gzip our HTML/CSS files on the fly, but if we generate our own .gz files (with zopfli) then we can save it the work.
+
+``.git/hooks/post-receive``:
+
+```sh
+#!/bin/sh
+cd ..
+GIT_DIR=.git git checkout -f
+rsync -a --exclude=.git ./* /var/www/thewhitehat.club/
+find /var/www/thewhitehat.club/ -name "*.css" -o -name "*.html" | xargs zopfli -v --i1000 $1
+```
+
+Now anyone with access to the git user can deploy the site! See [[Deployment|Deployment]] for details.
