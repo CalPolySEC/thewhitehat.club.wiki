@@ -41,7 +41,6 @@ A few changes to ``/etc/nginx/nginx.conf``:
     ...
 
     include /etc/nginx/conf.d/*.conf;
-    #include /etc/nginx/sites-enabled/*;
 
 We're going to use ``/etc/nginx/conf.d/thewhitehat.club.conf`` as our config path.
 
@@ -57,7 +56,8 @@ We're going to use ``/etc/nginx/conf.d/thewhitehat.club.conf`` as our config pat
 
         ssl_certificate /etc/letsencrypt/live/thewhitehat.club/fullchain.pem;
         ssl_certificate_key /etc/letsencrypt/live/thewhitehat.club/privkey.pem;
-        add_header Strict-Transport-Security max-age=31536000;
+
+        add_header Strict-Transport-Security max-age=31536000 always;
 
         return 301 https://thewhitehat.club$request_uri;
     }
@@ -69,7 +69,7 @@ We're going to use ``/etc/nginx/conf.d/thewhitehat.club.conf`` as our config pat
         ssl_certificate /etc/letsencrypt/live/thewhitehat.club/fullchain.pem;
         ssl_certificate_key /etc/letsencrypt/live/thewhitehat.club/privkey.pem;
 
-        add_header Strict-Transport-Security max-age=31536000;
+        add_header Strict-Transport-Security max-age=31536000 always;
 
         root /var/www/thewhitehat.club;
     }
