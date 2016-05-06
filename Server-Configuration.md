@@ -24,9 +24,13 @@ A few changes to ``/etc/nginx/nginx.conf``:
 
     ...
 
-    ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
-    ssl_ciphers 'EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH';
+    ssl_protocols TLSv1.1 TLSv1.2;
     ssl_prefer_server_ciphers on;
+    ssl_ciphers 'ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256';
+    ssl_session_timeout 1d;
+    ssl_session_cache shared:SSL:50m;
+    ssl_stapling on;
+    ssl_stapling_verify on;
     ssl_dhparam /etc/nginx/ssl/dhparam.pem;
 
     ...
@@ -48,7 +52,7 @@ We're going to use ``/etc/nginx/conf.d/thewhitehat.club.conf`` as our config pat
 
         ssl_certificate /etc/letsencrypt/live/thewhitehat.club/fullchain.pem;
         ssl_certificate_key /etc/letsencrypt/live/thewhitehat.club/privkey.pem;
-        add_header Strict-Transport-Security max-age=15768000;
+        add_header Strict-Transport-Security max-age=31536000;
 
         return 301 https://thewhitehat.club$request_uri;
     }
@@ -60,7 +64,7 @@ We're going to use ``/etc/nginx/conf.d/thewhitehat.club.conf`` as our config pat
         ssl_certificate /etc/letsencrypt/live/thewhitehat.club/fullchain.pem;
         ssl_certificate_key /etc/letsencrypt/live/thewhitehat.club/privkey.pem;
 
-        add_header Strict-Transport-Security max-age=15768000;
+        add_header Strict-Transport-Security max-age=31536000;
 
         root /var/www/thewhitehat.club;
     }
