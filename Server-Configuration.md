@@ -1,0 +1,77 @@
+# General
+
+* SSH
+ * No password auth
+ * No root login
+* Firewall - only allow 22, 80, 443
+
+# nginx
+
+Install: ``sudo apt-get install nginx``
+
+Use a strong Diffie-Hellman group
+
+    sudo mkdir -m 700 /etc/nginx/ssl
+    sudo openssl dhparam -out /etc/nginx/ssl/dhparam.pem 2048
+
+A few changes to ``/etc/nginx/nginx.conf``:
+
+    server_tokens off;
+
+    ...
+
+    gzip_static on;
+
+    ...
+
+    ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+    ssl_ciphers 'EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH';
+    ssl_prefer_server_ciphers on;
+    ssl_dhparam /etc/nginx/ssl/dhparam.pem;
+
+    ...
+
+    include /etc/nginx/conf.d/*.conf;
+    #include /etc/nginx/sites-enabled/*;
+
+We're going to use ``/etc/nginx/conf.d/thewhitehat.club.conf`` as our config path.
+
+    server {
+        listen 80;
+        server_name thewhitehat.club www.thewhitehat.club;
+        return 301 https://thewhitehat.club$request_uri;
+    }
+
+    server {
+        listen 443 ssl http2;
+        server_name www.thewhitehat.club;
+
+        ssl_certificate /etc/letsencrypt/live/thewhitehat.club/fullchain.pem;
+        ssl_certificate_key /etc/letsencrypt/live/thewhitehat.club/privkey.pem;
+        add_header Strict-Transport-Security max-age=15768000;
+
+        return 301 https://thewhitehat.club$request_uri;
+    }
+
+    server {
+        listen 443 ssl http2;
+        server_name thewhitehat.club;
+
+        ssl_certificate /etc/letsencrypt/live/thewhitehat.club/fullchain.pem;
+        ssl_certificate_key /etc/letsencrypt/live/thewhitehat.club/privkey.pem;
+
+        add_header Strict-Transport-Security max-age=15768000;
+
+        root /var/www/thewhitehat.club;
+    }
+
+# Let's Encrypt
+
+nginx just cares that there's a cert in ``/var/lib/letsencrypt/live/thewhitehat.club``. letsencrypt makes sure there's always a valid cert there, by automating renewal. Plus it's free!
+
+Install: ``sudo git clone https://github.com/letsencrypt/letsencrypt /opt/letsencrypt``
+
+Get a cert:
+
+    cd /opt/letsencrypt
+    ./letsencrypt-auto certonly --standalone --email whitehatcalpoly@gmail.com -d thewhitehat.club -d www.thewhitehat.club
