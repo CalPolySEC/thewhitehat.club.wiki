@@ -79,3 +79,5 @@ Get a cert:
     sudo service nginx start
 
 SSLanta Claus is coming to town.
+
+It's an sslad: lettuce encrypt
