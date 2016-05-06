@@ -7,7 +7,12 @@
 
 # nginx
 
-Install: ``sudo apt-get install nginx``
+Install nginx stable
+
+    wget -qO - http://nginx.org/keys/nginx_signing.key | sudo apt-key add -
+    sudo echo -e "deb http://nginx.org/packages/ubuntu/ `lsb_release -cs` nginx\ndeb-src http://nginx.org/packages/ubuntu/ `lsb_release -cs` nginx" | sudo tee /etc/apt/sources.list.d/nginx.list
+    sudo apt-get update
+    sudo apt-get install nginx
 
 Use a strong Diffie-Hellman group
 
@@ -24,7 +29,7 @@ A few changes to ``/etc/nginx/nginx.conf``:
 
     ...
 
-    ssl_protocols TLSv1.1 TLSv1.2;
+    ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
     ssl_prefer_server_ciphers on;
     ssl_ciphers 'ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256';
     ssl_session_timeout 1d;
