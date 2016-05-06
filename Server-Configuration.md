@@ -87,6 +87,8 @@ server {
 
 nginx just cares that there's a cert in ``/var/lib/letsencrypt/live/thewhitehat.club``. letsencrypt makes sure there's always a valid cert there, by automating renewal. Plus it's free!
 
+It's an sslad: lettuce encrypt
+
 Install:
 
 ```bash
@@ -99,13 +101,11 @@ Get a cert:
 ```bash
 cd /opt/letsencrypt
 sudo service nginx stop
-./letsencrypt-auto certonly --standalone --email whitehatcalpoly@gmail.com --agree-tos -d thewhitehat.club -d www.thewhitehat.club
+./letsencrypt-auto certonly --webroot -w /var/www/thewhitehat.club --email whitehatcalpoly@gmail.com --agree-tos -d thewhitehat.club -d www.thewhitehat.club
 sudo service nginx start
 ```
 
 SSLanta Claus is coming to town.
-
-It's an sslad: lettuce encrypt
 
 # Repo setup
 
