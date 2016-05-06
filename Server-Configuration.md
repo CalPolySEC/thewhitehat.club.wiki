@@ -87,7 +87,12 @@ server {
 
 nginx just cares that there's a cert in ``/var/lib/letsencrypt/live/thewhitehat.club``. letsencrypt makes sure there's always a valid cert there, by automating renewal. Plus it's free!
 
-Install: ``sudo git clone https://github.com/letsencrypt/letsencrypt /opt/letsencrypt``
+Install:
+
+```bash
+sudo apt-get install git
+sudo git clone https://github.com/letsencrypt/letsencrypt /opt/letsencrypt
+```
 
 Get a cert:
 
