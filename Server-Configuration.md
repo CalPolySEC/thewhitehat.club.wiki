@@ -77,3 +77,5 @@ Get a cert:
     sudo service nginx stop
     ./letsencrypt-auto certonly --standalone --email whitehatcalpoly@gmail.com --agree-tos -d thewhitehat.club -d www.thewhitehat.club
     sudo service nginx start
+
+SSLanta Claus is coming to town.
