@@ -102,12 +102,14 @@ SSLanta Claus is coming to town.
 
 It's an sslad: lettuce encrypt
 
-# Set up the repo
+# Set up the git user
 
 ```bash
 sudo useradd -m git
-su git
+sudo su git
 cd
 mkdir -m 700 .ssh
 touch .ssh/authorized_keys && chmod 600 .ssh/authorized_keys  # Public keys should be added to this file
 ```
+
+The repo setup will be documented in [[Deployment|Deployment]].
