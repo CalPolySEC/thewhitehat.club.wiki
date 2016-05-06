@@ -3,76 +3,85 @@
 * SSH
  * No password auth
  * No root login
+ * No X11 forwarding
 * Firewall - only allow 22, 80, 443
 
 # nginx
 
 Install nginx stable
 
-    wget -qO - http://nginx.org/keys/nginx_signing.key | sudo apt-key add -
-    sudo echo -e "deb http://nginx.org/packages/ubuntu/ `lsb_release -cs` nginx\ndeb-src http://nginx.org/packages/ubuntu/ `lsb_release -cs` nginx" | sudo tee /etc/apt/sources.list.d/nginx.list
-    sudo apt-get update
-    sudo apt-get install nginx
+```bash
+wget -qO - http://nginx.org/keys/nginx_signing.key | sudo apt-key add -
+sudo echo -e "deb http://nginx.org/packages/ubuntu/ `lsb_release -cs` nginx\ndeb-src http://nginx.org/packages/ubuntu/ `lsb_release -cs` nginx" | sudo tee /etc/apt/sources.list.d/nginx.list
+sudo apt-get update
+sudo apt-get install nginx
+```
 
 Use a strong Diffie-Hellman group
 
-    sudo mkdir -m 700 /etc/nginx/ssl
-    sudo openssl dhparam -out /etc/nginx/ssl/dhparam.pem 2048
+```bash
+sudo mkdir -m 700 /etc/nginx/ssl
+sudo openssl dhparam -out /etc/nginx/ssl/dhparam.pem 2048
+```
 
 A few changes to ``/etc/nginx/nginx.conf``:
 
-    server_tokens off;
+```nginx
+server_tokens off;
 
-    ...
+...
 
-    gzip_static on;
+gzip_static on;
 
-    ...
+...
 
-    ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
-    ssl_prefer_server_ciphers on;
-    ssl_ciphers 'ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256';
-    ssl_session_timeout 1d;
-    ssl_session_cache shared:SSL:50m;
-    ssl_stapling on;
-    ssl_stapling_verify on;
-    ssl_dhparam /etc/nginx/ssl/dhparam.pem;
+ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+ssl_prefer_server_ciphers on;
+ssl_ciphers 'ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256';
+ssl_session_timeout 1d;
+ssl_session_cache shared:SSL:50m;
+ssl_stapling on;
+ssl_stapling_verify on;
+ssl_dhparam /etc/nginx/ssl/dhparam.pem;
 
-    ...
+...
 
-    include /etc/nginx/conf.d/*.conf;
+include /etc/nginx/conf.d/*.conf;
+```
 
 We're going to use ``/etc/nginx/conf.d/thewhitehat.club.conf`` as our config path.
 
-    server {
-        listen 80;
-        server_name thewhitehat.club www.thewhitehat.club;
-        return 301 https://thewhitehat.club$request_uri;
-    }
+```nginx
+server {
+    listen 80;
+    server_name thewhitehat.club www.thewhitehat.club;
+    return 301 https://thewhitehat.club$request_uri;
+}
 
-    server {
-        listen 443 ssl http2;
-        server_name www.thewhitehat.club;
+server {
+    listen 443 ssl http2;
+    server_name www.thewhitehat.club;
 
-        ssl_certificate /etc/letsencrypt/live/thewhitehat.club/fullchain.pem;
-        ssl_certificate_key /etc/letsencrypt/live/thewhitehat.club/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/thewhitehat.club/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/thewhitehat.club/privkey.pem;
 
-        add_header Strict-Transport-Security max-age=31536000 always;
+    add_header Strict-Transport-Security max-age=31536000 always;
 
-        return 301 https://thewhitehat.club$request_uri;
-    }
+    return 301 https://thewhitehat.club$request_uri;
+}
 
-    server {
-        listen 443 ssl http2;
-        server_name thewhitehat.club;
+server {
+    listen 443 ssl http2;
+    server_name thewhitehat.club;
 
-        ssl_certificate /etc/letsencrypt/live/thewhitehat.club/fullchain.pem;
-        ssl_certificate_key /etc/letsencrypt/live/thewhitehat.club/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/thewhitehat.club/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/thewhitehat.club/privkey.pem;
 
-        add_header Strict-Transport-Security max-age=31536000 always;
+    add_header Strict-Transport-Security max-age=31536000 always;
 
-        root /var/www/thewhitehat.club;
-    }
+    root /var/www/thewhitehat.club;
+}
+```
 
 # Let's Encrypt
 
@@ -82,11 +91,23 @@ Install: ``sudo git clone https://github.com/letsencrypt/letsencrypt /opt/letsen
 
 Get a cert:
 
-    cd /opt/letsencrypt
-    sudo service nginx stop
-    ./letsencrypt-auto certonly --standalone --email whitehatcalpoly@gmail.com --agree-tos -d thewhitehat.club -d www.thewhitehat.club
-    sudo service nginx start
+```bash
+cd /opt/letsencrypt
+sudo service nginx stop
+./letsencrypt-auto certonly --standalone --email whitehatcalpoly@gmail.com --agree-tos -d thewhitehat.club -d www.thewhitehat.club
+sudo service nginx start
+```
 
 SSLanta Claus is coming to town.
 
 It's an sslad: lettuce encrypt
+
+# Set up the repo
+
+```bash
+sudo useradd -m git
+su git
+cd
+mkdir -m 700 .ssh
+touch .ssh/authorized_keys && chmod 600 .ssh/authorized_keys  # Public keys should be added to this file
+```
