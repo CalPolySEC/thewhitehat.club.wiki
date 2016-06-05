@@ -86,6 +86,10 @@ server {
 
     add_header Strict-Transport-Security "max-age=31536000; includeSubdomains; preload" always;
 
+    location = /status.svg {
+        root /var/www/seclab;
+    }
+
     root /var/www/thewhitehat.club;
 }
 ```
