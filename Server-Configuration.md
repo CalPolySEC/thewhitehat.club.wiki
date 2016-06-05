@@ -24,6 +24,12 @@ sudo mkdir -m 700 /etc/nginx/ssl
 sudo openssl dhparam -out /etc/nginx/ssl/dhparam.pem 2048
 ```
 
+Grab the Let's Encrypt cert for OCSP stapling.
+
+```bash
+sudo curl https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem -o /etc/nginx/ssl/trusted.crt
+```
+
 A few changes to ``/etc/nginx/nginx.conf``:
 
 ```nginx
@@ -31,20 +37,21 @@ server_tokens off;
 
 ...
 
+gzip on;
 gzip_static on;
-
-...
 
 ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
 ssl_prefer_server_ciphers on;
 ssl_ciphers 'ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256';
 ssl_session_timeout 1d;
 ssl_session_cache shared:SSL:50m;
+
+resolver 8.8.8.8;
 ssl_stapling on;
 ssl_stapling_verify on;
-ssl_dhparam /etc/nginx/ssl/dhparam.pem;
+ssl_trusted_certificate /etc/nginx/ssl/trusted.crt;
 
-...
+ssl_dhparam /etc/nginx/ssl/dhparam.pem;
 
 include /etc/nginx/conf.d/*.conf;
 ```
