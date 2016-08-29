@@ -11,7 +11,7 @@
 Install nginx stable
 
 ```bash
-wget -qO - http://nginx.org/keys/nginx_signing.key | sudo apt-key add -
+wget -qO - https://nginx.org/keys/nginx_signing.key | sudo apt-key add -
 sudo echo -e "deb http://nginx.org/packages/ubuntu/ `lsb_release -cs` nginx\ndeb-src http://nginx.org/packages/ubuntu/ `lsb_release -cs` nginx" | sudo tee /etc/apt/sources.list.d/nginx.list
 sudo apt-get update
 sudo apt-get install nginx
