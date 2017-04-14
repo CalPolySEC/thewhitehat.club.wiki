@@ -3,7 +3,6 @@ The website is currently a work in progress. The following are the requirements 
 * Document everything
  * That includes [[server configuration|Server-Configuration]], the [[deployment process|Deployment]], etc.
 * Who we are, what we do, why you should show up
-* List of talk videos with YouTube embeds/links
 * Lab open/lab closed badge
 * Links to everything
 * Event calendar
