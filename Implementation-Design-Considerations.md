@@ -5,5 +5,5 @@ As our site grows in production complexity and in order to allow for future main
 ## Considerations
 
 1. Are the languages/functionality being proposed currently being taught at Cal Poly?
-* If not, this implementation/change should be considered more in-depth, and most likely should not be included.
-* We don't want future developers to have no idea as to what's going on on the site and having more redesigns too.
+    * If not, this implementation/change should be considered more in-depth, and most likely should not be included.
+    * We don't want future developers to have no idea as to what's going on on the site and having more redesigns too.
