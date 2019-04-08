@@ -148,8 +148,14 @@ Now we need to write the ``post-receive`` hook. This script will be run whenever
 #!/bin/sh
 cd ..
 GIT_DIR=.git git checkout -f
-jekyll build --destination /var/www/thewhitehat.club/
-find /var/www/thewhitehat.club/ -name "*.css" -o -name "*.html" | xargs zopfli -v --i1000 $1
+rm /home/git/thewhitehat.club/static/css/*
+sudo /etc/init.d/uwsgi reload
+echo "SUCCESS"
+```
+
+* We also need to give the git user sudo permission for running `sudo /etc/init.d/uwsgi reload`. This is added into the `/etc/sudoers` file, in the "User privilege specification" section, by:
+```sh
+git ALL=NOPASSWD: /etc/init.d/uwsgi
 ```
 
 Now anyone with access to the git user can deploy the site! See [[Deployment|Deployment]] for details.
