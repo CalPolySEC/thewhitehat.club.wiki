@@ -152,7 +152,7 @@ which runs the application (if run from the commandline by `python3 app.py` with
 
 ## Site Styling
 
-Coming Soon
+The site's style sheets are located in assets/scss. SCSS is an extension of CSS that allows you to write CSS stylesheets with less hassle. The SCSS style sheets get compiled to regular CSS when running app.py and are placed in static/css. If you'd like to tinker with the style sheets, delete the current CSS files with 'rm static/css/*' before running app.py to make sure the changes are refreshed.
 
 ---
 
