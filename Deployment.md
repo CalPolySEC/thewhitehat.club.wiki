@@ -3,7 +3,7 @@
 We're assuming that you've gotten your public key added to ``~git/.ssh/authorized_keys`` on the server. Note that it's a good idea to create a new keypair for use with this server.
 
 ```bash
-git clone git@github.com:WhiteHatCP/thewhitehat.club.git
+git clone git@github.com:CalPolySEC/thewhitehat.club.git
 cd thewhitehat.club
 git remote add production git@thewhitehat.club:thewhitehat.club
 ```
